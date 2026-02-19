@@ -16,10 +16,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Timeline
+import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -63,6 +64,15 @@ fun AppNavigation() {
         composable("login") {
             LoginScreen(navController = navController)
         }
+        composable("admin_login") {
+            AdminLoginScreen(navController = navController)
+        }
+        composable("admin_forgot_password") {
+            AdminForgotPasswordScreen(navController = navController)
+        }
+        composable("admin_home") {
+            AdminHomeScreen(navController = navController)
+        }
         composable("signup") {
             SignUpScreen(navController = navController)
         }
@@ -73,10 +83,16 @@ fun AppNavigation() {
             RoleSelectionScreen(navController = navController)
         }
         composable("doctor_home") {
-            DoctorHomeScreen(navController = navController)
+            DoctorMainScreen(mainNavController = navController)
         }
         composable("lab_technician_home") {
             LabTechnicianHomeScreen(navController = navController)
+        }
+        composable("administrator_home") {
+            AdministratorScreen(navController = navController)
+        }
+        composable("dashboard") {
+            DashboardScreen(navController = navController)
         }
         composable("personal_info") {
             PersonalInfoScreen(navController = navController)
@@ -123,18 +139,61 @@ fun AppNavigation() {
         composable("lab_report_upload") {
             LabReportUploadScreen(navController = navController)
         }
-        composable("home") {
-            DoctorHomeScreen(navController = navController)
+        composable("test_results") {
+            TestResultsScreen(navController = navController)
         }
-        composable("tests") {
-            TestsScreen(navController = navController)
+        composable("advanced_analytics") {
+            AdvancedAnalyticsScreen(navController = navController)
         }
-        composable("records") {
-            RecordsScreen(navController = navController)
+        composable("generate_report") {
+            GenerateReportScreen(navController = navController)
+        }
+        composable("bacterial_study") {
+            BacterialStudyScreen(navController = navController)
         }
         composable("profile") {
             ProfileScreen(navController = navController)
         }
+        composable("edit_profile") {
+            EditProfileScreen(navController = navController)
+        }
+        composable("change_password") {
+            ChangePasswordScreen(navController = navController)
+        }
+        composable("switch_role") {
+            SwitchRoleScreen(navController = navController)
+        }
+        composable("notification_preferences") {
+            NotificationPreferencesScreen(navController = navController)
+        }
+        composable("privacy_settings") {
+            PrivacySettingsScreen(navController = navController)
+        }
+        composable("data_management") {
+            DataManagementScreen(navController = navController)
+        }
+        composable("security_log") {
+            SecurityLogScreen(navController = navController)
+        }
+        composable("help_center") {
+            HelpCenterScreen(navController = navController)
+        }
+        composable("contact_support") {
+            ContactSupportScreen(navController = navController)
+        }
+        composable("about_app") {
+            AboutAppScreen(navController = navController)
+        }
+        composable("patient_education_guide") {
+            PatientEducationGuideScreen(navController = navController)
+        }
+        composable("antibiotic_concerns_help") {
+            AntibioticConcernsHelpScreen(navController = navController)
+        }
+        composable("emergency_guidelines") {
+            EmergencyGuidelinesScreen(navController = navController)
+        }
+        composable("all_data") { AllDataScreen(navController = navController) }
     }
 }
 
@@ -154,12 +213,12 @@ fun SplashScreen(navController: NavController, modifier: Modifier = Modifier) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Surface(
-                shape = RoundedCornerShape(16.dp),
+                shape = CircleShape,
                 color = Color.White,
                 modifier = Modifier.size(120.dp)
             ) {
                 Icon(
-                    imageVector = Icons.Filled.Timeline,
+                    imageVector = Icons.Outlined.VerifiedUser,
                     contentDescription = "App Logo",
                     modifier = Modifier
                         .padding(16.dp)
@@ -177,12 +236,6 @@ fun SplashScreen(navController: NavController, modifier: Modifier = Modifier) {
             Text(
                 text = "Analyzer",
                 fontSize = 28.sp,
-                color = Color.White
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "Antibiotic Resistance Pattern Analysis",
-                fontSize = 16.sp,
                 color = Color.White
             )
             Spacer(modifier = Modifier.height(32.dp))
